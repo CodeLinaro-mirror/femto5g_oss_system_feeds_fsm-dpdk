@@ -10,12 +10,12 @@ PKG_BUILD_DEPENDS:=meson/host
 include $(INCLUDE_DIR)/package.mk
 include $(INCLUDE_DIR)/meson.mk
 
-MESON_ARGS+= -Denable_docs=false -Dcpu_instruction_set=generic -Ddisable_libs=flow_classify -Denable_drivers=common/dpaax,crypto/ipq_eip,net/virtio,net/pcap,mempool/ring,mempool/stack,pcapng -Dmax_ethports=32 -Dmax_lcores=4 -Ddisable_drivers=event/* --buildtype debug
+MESON_ARGS+= -Denable_apps=test-pmd -Denable_docs=false -Dcpu_instruction_set=generic -Ddisable_libs=flow_classify -Denable_drivers=common/dpaax,crypto/ipq_eip,net/virtio,net/pcap,net/af_xdp,net/ipsecfp_xdp,mempool/ring,mempool/stack,pcapng -Dmax_ethports=32 -Dmax_lcores=4 -Ddisable_drivers=event/* --buildtype debug
 
 define Package/$(PKG_NAME)
   SECTION:=libs
   CATEGORY:=Libraries
-  DEPENDS:=+libbsd +libpcap +libopenssl +zlib +jansson +libatomic +libelf +python3-pyelftools
+  DEPENDS:=+libbsd +libpcap +libopenssl +zlib +jansson +libatomic +libelf +python3-pyelftools +libxdp +libbpf
   TITLE:=Set of libraries and drivers for fast packet processing
   TARGET_LDFLAGS+=-lpcap
   TARGET_CFLAGS+=-g
@@ -63,7 +63,7 @@ endef
 
 define Package/dpdk-tools/install
 	$(INSTALL_DIR) $(1)/usr/bin
-	#$(INSTALL_BIN) $(PKG_INSTALL_DIR)/usr/bin/dpdk-testpmd $(1)/usr/bin/
+	$(INSTALL_BIN) $(PKG_INSTALL_DIR)/usr/bin/dpdk-testpmd $(1)/usr/bin/
 endef
 
 $(eval $(call BuildPackage,libdpdk))
