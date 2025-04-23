@@ -64,6 +64,7 @@ endef
 define Package/dpdk-tools/install
 	$(INSTALL_DIR) $(1)/usr/bin
 	$(INSTALL_BIN) $(PKG_INSTALL_DIR)/usr/bin/dpdk-testpmd $(1)/usr/bin/
+	$(INSTALL_BIN) $(PKG_INSTALL_DIR)/usr/bin/*.py $(1)/usr/bin/
 endef
 
 $(eval $(call BuildPackage,libdpdk))
